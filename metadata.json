@@ -1,0 +1,6 @@
+{
+  "name": "Linguist & Voice AI",
+  "description": "Powerful tool to transcribe videos, translate content into multiple languages, and convert text to lifelike audio using Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

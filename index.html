@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      (function() {
+        // Safe global Proxy to intercept write operations to write-protected window fields like window.fetch
+        const safeGlobal = new Proxy(window, {
+          set(target, prop, value) {
+            if (prop === 'fetch') {
+              target._customFetch = value;
+              return true;
+            }
+            try {
+              target[prop] = value;
+            } catch (err) {
+              // Ignore read-only assignment errors inside browser
+            }
+            return true;
+          },
+          get(target, prop) {
+            if (prop === 'fetch') {
+              return target._customFetch || target.fetch;
+            }
+            const val = target[prop];
+            if (typeof val === 'function' && prop !== 'constructor') {
+              return val.bind(target);
+            }
+            return val;
+          }
+        });
+
+        // Set up the safe globals
+        Object.defineProperty(window, 'global', {
+          value: safeGlobal,
+          writable: true,
+          configurable: true
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
